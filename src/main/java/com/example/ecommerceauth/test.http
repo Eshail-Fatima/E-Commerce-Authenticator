@@ -1,0 +1,21 @@
+### REGISTER USER
+POST http://localhost:8080/auth/register
+Content-Type: application/json
+
+{
+  "name": "Ali",
+  "email": "ali@test.com",
+  "password": "123456"
+}
+
+### LOGIN USER
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "email": "ali@test.com",
+  "password": "123456"
+}
+
+
+
