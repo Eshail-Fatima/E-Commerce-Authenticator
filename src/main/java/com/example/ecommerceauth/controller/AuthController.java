@@ -37,7 +37,8 @@ public class AuthController {
     // ================= REGISTER =================
 
     @PostMapping("/register")
-    public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest request) {
+    public ResponseEntity<?> register(
+            @Valid @RequestBody RegisterRequest request) {
 
         Optional<User> existingUser =
                 userRepository.findByEmail(request.getEmail());
@@ -66,7 +67,8 @@ public class AuthController {
     // ================= LOGIN =================
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+    public ResponseEntity<?> login(
+            @Valid @RequestBody LoginRequest request) {
 
         System.out.println("LOGIN API CALLED");
 

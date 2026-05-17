@@ -1,4 +1,5 @@
 package com.example.ecommerceauth.dto;
+import jakarta.validation.Valid;
 
 public class AuthResponse {
 

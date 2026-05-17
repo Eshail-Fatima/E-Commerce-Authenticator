@@ -1,11 +1,13 @@
 package com.example.ecommerceauth.controller;
 
-import com.example.ecommerceauth.entity.CartItem;
+import com.example.ecommerceauth.entity.Cart;
 import com.example.ecommerceauth.entity.Orders;
 import com.example.ecommerceauth.entity.Product;
-import com.example.ecommerceauth.repository.CartItemRepository;
+import com.example.ecommerceauth.entity.User;
+import com.example.ecommerceauth.repository.CartRepository;
 import com.example.ecommerceauth.repository.OrderRepository;
 import com.example.ecommerceauth.repository.ProductRepository;
+import com.example.ecommerceauth.repository.UserRepository;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -19,16 +21,18 @@ import java.util.List;
 public class OrderController {
 
     private final OrderRepository orderRepository;
-    private final CartItemRepository cartItemRepository;
+    private final CartRepository cartRepository;
     private final ProductRepository productRepository;
+    private final UserRepository userRepository;
 
     public OrderController(OrderRepository orderRepository,
-                           CartItemRepository cartItemRepository,
-                           ProductRepository productRepository) {
+                           CartRepository cartRepository,
+                           ProductRepository productRepository, UserRepository userRepository) {
 
         this.orderRepository = orderRepository;
-        this.cartItemRepository = cartItemRepository;
+        this.cartRepository = cartRepository;
         this.productRepository = productRepository;
+        this.userRepository = userRepository;
     }
 
     // CHECKOUT
@@ -37,20 +41,23 @@ public class OrderController {
 
         String email = authentication.getName();
 
-        List<CartItem> cartItems =
-                cartItemRepository.findByUserEmail(email);
+        User user = userRepository
+                .findByEmail(email)
+                .orElseThrow();
 
-        if (cartItems.isEmpty()) {
+        List<Cart> carts = cartRepository.findByUser(user);
+
+        if (carts.isEmpty()) {
             return ResponseEntity.badRequest()
                     .body("Cart is empty");
         }
 
-        for (CartItem cartItem : cartItems) {
+        for (Cart cart : carts) {
 
-            Product product = cartItem.getProduct();
+            Product product = cart.getProduct();
 
             // CHECK STOCK
-            if (product.getStock() < cartItem.getQuantity()) {
+            if (product.getStock() < cart.getQuantity()) {
 
                 return ResponseEntity.badRequest()
                         .body(product.getName() + " out of stock");
@@ -58,7 +65,7 @@ public class OrderController {
 
             // REDUCE STOCK
             product.setStock(
-                    product.getStock() - cartItem.getQuantity()
+                    product.getStock() - cart.getQuantity()
             );
 
             productRepository.save(product);
@@ -67,8 +74,8 @@ public class OrderController {
             Orders order = new Orders(
                     email,
                     product.getName(),
-                    cartItem.getQuantity(),
-                    product.getPrice() * cartItem.getQuantity(),
+                    cart.getQuantity(),
+                    product.getPrice() * cart.getQuantity(),
                     LocalDateTime.now()
             );
 
@@ -76,11 +83,10 @@ public class OrderController {
         }
 
         // CLEAR CART
-        cartItemRepository.deleteAll(cartItems);
+        cartRepository.deleteAll(carts);
 
         return ResponseEntity.ok("Order placed successfully");
     }
-
     // VIEW MY ORDERS
     @GetMapping("/my")
     public List<Orders> myOrders(Authentication authentication) {

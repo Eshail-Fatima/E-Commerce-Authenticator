@@ -1,42 +1,40 @@
 package com.example.ecommerceauth.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 @Entity
-@Table(name = "cart_items")
-public class CartItem {
+public class Cart {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String userEmail;
+    // MANY CART ITEMS CAN BELONG TO ONE USER
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
 
+    // MANY CART ITEMS CAN HAVE ONE PRODUCT
     @ManyToOne
     @JoinColumn(name = "product_id")
     private Product product;
 
     private int quantity;
 
-    public CartItem() {
-    }
-
-    public CartItem(String userEmail, Product product, int quantity) {
-        this.userEmail = userEmail;
-        this.product = product;
-        this.quantity = quantity;
-    }
+    // ================= GETTERS & SETTERS =================
 
     public Long getId() {
         return id;
     }
 
-    public String getUserEmail() {
-        return userEmail;
+    public User getUser() {
+        return user;
     }
 
-    public void setUserEmail(String userEmail) {
-        this.userEmail = userEmail;
+    public void setUser(User user) {
+        this.user = user;
     }
 
     public Product getProduct() {

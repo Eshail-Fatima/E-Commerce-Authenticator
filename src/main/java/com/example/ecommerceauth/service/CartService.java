@@ -1,7 +1,8 @@
 package com.example.ecommerceauth.service;
 
-import com.example.ecommerceauth.entity.CartItem;
-import com.example.ecommerceauth.repository.CartItemRepository;
+import com.example.ecommerceauth.entity.Cart;
+import com.example.ecommerceauth.entity.User;
+import com.example.ecommerceauth.repository.CartRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -9,22 +10,21 @@ import java.util.List;
 @Service
 public class CartService {
 
-    private final CartItemRepository cartRepository;
+    private final CartRepository cartRepository;
 
-    public CartService(CartItemRepository cartRepository) {
+    public CartService(CartRepository cartRepository) {
         this.cartRepository = cartRepository;
     }
 
     // ADD TO CART
-    public CartItem addToCart(CartItem cart) {
+    public Cart addToCart(Cart cart) {
         return cartRepository.save(cart);
     }
 
     // GET USER CART
-    public List<CartItem> getUserCart(String email) {
-        return cartRepository.findByUserEmail(email);
+    public List<Cart> getUserCart(User user) {
+        return cartRepository.findByUser(user);
     }
-
     // REMOVE ITEM
     public void removeItem(Long id) {
         cartRepository.deleteById(id);
