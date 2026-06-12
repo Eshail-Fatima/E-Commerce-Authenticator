@@ -18,7 +18,6 @@ A comprehensive multi-role e-commerce system with Master Admin control, shop man
 - Data reset functionality (clear products/shops while preserving master)
 
 ### ✅ Modern UI/UX
-- Professional Amazon/eBay-inspired design
 - Font Awesome icons throughout (no emojis)
 - Responsive layout
 - Smooth animations and transitions
@@ -70,8 +69,8 @@ ecommerce-auth/
     ├── index.html (redesigned)
     ├── admin.html (enhanced)
     ├── master.html (NEW - Master Admin Dashboard)
-    ├── auth.html (DEVELOPER role added)
-    ├── cart.html
+   ├── auth.html (role selection removed; self-registration is USER only)
+   ├── cart.html
     ├── wishlist.html
     ├── orders.html
     ├── common.js (enhanced with Master Admin logic)
@@ -100,10 +99,13 @@ ecommerce-auth/
 
 3. **Configure Backend** (`backend/src/main/resources/application.properties` or environment variables)
    ```properties
+   # Optional: defaults are local MySQL root/baqi1001. Override for your environment.
    DB_URL=jdbc:mysql://localhost:3306/ecommerce_auth
-   DB_USERNAME=your_mysql_user
-   DB_PASSWORD=your_mysql_password
+   DB_USERNAME=root
+   DB_PASSWORD=baqi1001
    JWT_SECRET=generate-a-long-random-secret-with-at-least-32-characters
+   # Optional for local dev only; replace in production.
+   # JWT_SECRET=dev-local-secret-change-me-12345678901234567890
    MASTER_EMAIL=master@store.com
    MASTER_PASSWORD=generate-a-strong-unique-password
    DATA_RESET_ENABLED=false
@@ -118,7 +120,7 @@ ecommerce-auth/
 
 5. **Access Application**
    - Open http://localhost:8080/
-   - Default Master Admin: `master@store.com` / `Master@12345!`
+   - Master Admin email defaults to `master@store.com`; set `MASTER_PASSWORD` to a strong unique password before first run.
 
 ## 👥 User Roles & Permissions
 
