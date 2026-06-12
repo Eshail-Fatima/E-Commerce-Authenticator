@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LuxeMart - Premium E-commerce Experience</title>
+    <meta name="description" content="Discover premium collections, secure checkouts, and fast delivery at LuxeMart - your destination for high-quality e-commerce shopping.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="home">
+<header class="site-header" id="siteHeader"></header>
+
+<main class="page-main">
+    <section id="message" class="message hidden"></section>
+
+    <!-- Hero Section -->
+    <section class="hero" id="heroSection">
+        <div class="hero-content">
+            <p class="hero-eyebrow">New Season Collection</p>
+            <h1 class="hero-title">Shop smarter.<br><em>Live better.</em></h1>
+            <p class="hero-text">Premium picks, secure checkout, and fast delivery — your full e-commerce experience.</p>
+            <div class="hero-actions">
+                <a href="#products" class="btn btn-primary">
+                    <i class="fas fa-shopping-bag"></i> Explore Products
+                </a>
+                <a href="/auth.html" class="btn btn-secondary">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Strip -->
+    <section class="features-strip">
+        <article class="feature-card">
+            <span class="feature-icon"><i class="fas fa-truck"></i></span>
+            <h4>Free Shipping</h4>
+            <p>On orders over $50</p>
+        </article>
+        <article class="feature-card">
+            <span class="feature-icon"><i class="fas fa-shield-alt"></i></span>
+            <h4>Secure Checkout</h4>
+            <p>JWT-protected sessions</p>
+        </article>
+        <article class="feature-card">
+            <span class="feature-icon"><i class="fas fa-star"></i></span>
+            <h4>Top Rated</h4>
+            <p>Verified reviews</p>
+        </article>
+    </section>
+
+    <!-- Shops Section -->
+    <section id="shops" class="page-section">
+        <div class="section-head">
+            <h2>Marketplace Shops</h2>
+        </div>
+        <div id="shopGrid" class="shop-grid"></div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="page-section">
+        <div class="section-head">
+            <h2>Featured Products</h2>
+            <div class="toolbar">
+                <input id="searchInput" class="search" type="search" placeholder="Search products…">
+                <button id="refreshBtn" class="btn-icon" type="button" title="Refresh">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+        </div>
+        <div id="productGrid" class="product-grid"></div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>&copy; 2026 LuxeMart. All rights reserved.</p>
+</footer>
+
+<!-- Shop Card Template -->
+<template id="shopCardTemplate">
+    <article class="shop-card card-hover">
+        <div class="shop-header">
+            <div class="shop-logo">
+                <i class="fas fa-store"></i>
+            </div>
+        </div>
+        <div class="shop-body">
+            <h3 class="shop-name"></h3>
+            <p class="shop-category"></p>
+            <button class="btn btn-secondary btn-small" type="button">View Products</button>
+        </div>
+    </article>
+</template>
+
+<!-- Product Card Template -->
+<template id="productCardTemplate">
+    <article class="product-card card-hover">
+        <div class="product-image-wrap">
+            <img class="product-image" alt="">
+            <div class="image-fallback">LM</div>
+            <span class="stock-badge"></span>
+        </div>
+        <div class="product-body">
+            <span class="shop-label"></span>
+            <h3 class="product-name"></h3>
+            <p class="product-category"></p>
+            <p class="product-description"></p>
+            <div class="product-rating">
+                <span class="stars"><i class="fas fa-star"></i> 4.5</span>
+                <span class="reviews">(128 reviews)</span>
+            </div>
+            <div class="product-footer">
+                <div class="price-section">
+                    <strong class="price"></strong>
+                    <span class="price-note"></span>
+                </div>
+                <div class="quantity-control">
+                    <button class="qty-minus" type="button" title="Decrease quantity">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <input class="qty-input" type="number" min="1" value="1">
+                    <button class="qty-plus" type="button" title="Increase quantity">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="button-row">
+                <button class="btn btn-primary add-cart" type="button">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+                <button class="btn btn-secondary add-wishlist" type="button" title="Add to wishlist">
+                    <i class="fas fa-heart"></i>
+                </button>
+                <button class="btn btn-secondary edit-product admin-action hidden" type="button" title="Edit">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-danger delete-product admin-action hidden" type="button" title="Delete">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        </div>
+    </article>
+</template>
+
+<script src="/common.js"></script>
+</body>
+</html>

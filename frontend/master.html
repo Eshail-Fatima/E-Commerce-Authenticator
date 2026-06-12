@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Master Admin | LuxeMart</title>
+    <meta name="description" content="System-wide administration control panel for user roles, shops, products, and statistics.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="master">
+<header class="site-header" id="siteHeader"></header>
+
+<main class="page-main">
+    <section id="message" class="message hidden"></section>
+
+    <div class="master-container">
+        <!-- Sidebar Navigation -->
+        <div class="master-sidebar">
+            <nav class="admin-nav">
+                <div class="nav-heading">
+                    <i class="fas fa-shield-alt"></i> Master Control
+                </div>
+                <a href="#" class="nav-item active" data-tab="dashboard">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-tab="users">
+                    <i class="fas fa-users"></i> Users
+                </a>
+                <a href="#" class="nav-item" data-tab="shops">
+                    <i class="fas fa-store"></i> Shops
+                </a>
+                <a href="#" class="nav-item" data-tab="statistics">
+                    <i class="fas fa-chart-bar"></i> Statistics
+                </a>
+                <hr>
+                <a href="#" class="nav-item danger" id="resetDataBtn">
+                    <i class="fas fa-trash-alt"></i> Reset Data
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="master-content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="page-title">
+                    <h1><i class="fas fa-shield-alt"></i> Master Control Panel</h1>
+                    <p class="muted">Manage user roles, platform shops, and monitor system performance</p>
+                </div>
+                
+                <h2 style="margin-bottom: 20px; font-family: var(--font-display); font-size: 22px;">System Dashboard</h2>
+                
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon users">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-label">Total Users</p>
+                            <p class="stat-value" id="dashTotalUsers">-</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon shops">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-label">Active Shops</p>
+                            <p class="stat-value" id="dashActiveShops">-</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon products">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-label">Products</p>
+                            <p class="stat-value" id="dashTotalProducts">-</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon admins">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-label">Admins</p>
+                            <p class="stat-value" id="dashAdmins">-</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon developers">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-label">Developers</p>
+                            <p class="stat-value" id="dashDevelopers">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <div id="users" class="tab-content">
+                <div class="page-title">
+                    <h1><i class="fas fa-users"></i> User Management</h1>
+                    <p class="muted">View and manage all registered users</p>
+                </div>
+                
+                <div class="section-head">
+                    <h2>Users</h2>
+                    <input type="search" id="userSearchInput" placeholder="Search users..." class="search">
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr><td colspan="7" class="text-center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Shops Tab -->
+            <div id="shops" class="tab-content">
+                <div class="page-title">
+                    <h1><i class="fas fa-store"></i> Shop Management</h1>
+                    <p class="muted">View and manage all platform shops</p>
+                </div>
+                
+                <div class="section-head">
+                    <h2>Shops</h2>
+                    <input type="search" id="shopSearchInput" placeholder="Search shops..." class="search">
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Shop Name</th>
+                                <th>Category</th>
+                                <th>Owner</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shopsTableBody">
+                            <tr><td colspan="6" class="text-center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Create Shop Form -->
+                <form id="createShopForm" class="editor-panel">
+                    <h3><i class="fas fa-plus"></i> Create New Shop</h3>
+                    <div class="stack">
+                        <div class="input-group">
+                            <label for="createShopName">Shop Name</label>
+                            <input id="createShopName" required placeholder="e.g., Tech Haven">
+                        </div>
+                        <div class="input-group">
+                            <label for="createShopCategory">Category</label>
+                            <input id="createShopCategory" required placeholder="e.g., Electronics">
+                        </div>
+                        <div class="input-group">
+                            <label for="createShopDescription">Description</label>
+                            <textarea id="createShopDescription" placeholder="Optional details..." rows="3"></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label for="createShopOwnerEmail">Owner Email</label>
+                            <input id="createShopOwnerEmail" type="email" required placeholder="e.g., owner@store.com">
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Create Shop
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Statistics Tab -->
+            <div id="statistics" class="tab-content">
+                <div class="page-title">
+                    <h1><i class="fas fa-chart-bar"></i> System Statistics</h1>
+                    <p class="muted">View platform analytics and metrics</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-panel">
+                        <h3><i class="fas fa-users"></i> User Distribution</h3>
+                        <div class="stat-line">
+                            <span>Total Users:</span>
+                            <strong id="statTotalUsers">-</strong>
+                        </div>
+                        <div class="stat-line">
+                            <span>Shop Admins:</span>
+                            <strong id="statAdmins">-</strong>
+                        </div>
+                        <div class="stat-line">
+                            <span>Developers:</span>
+                            <strong id="statDevelopers">-</strong>
+                        </div>
+                        <div class="stat-line">
+                            <span>Regular Users:</span>
+                            <strong id="statRegularUsers">-</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-panel">
+                        <h3><i class="fas fa-store"></i> Shop Analytics</h3>
+                        <div class="stat-line">
+                            <span>Total Shops:</span>
+                            <strong id="statTotalShops">-</strong>
+                        </div>
+                        <div class="stat-line">
+                            <span>Active Shops:</span>
+                            <strong id="statActiveShops">-</strong>
+                        </div>
+                        <div class="stat-line">
+                            <span>Suspended Shops:</span>
+                            <strong id="statSuspendedShops">-</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-panel">
+                        <h3><i class="fas fa-box"></i> Product Analytics</h3>
+                        <div class="stat-line">
+                            <span>Total Products:</span>
+                            <strong id="statTotalProducts">-</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- User Edit Modal -->
+<div id="userEditModal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Edit User</h3>
+            <button class="close-btn" type="button" onclick="document.getElementById('userEditModal').classList.add('hidden')">&times;</button>
+        </div>
+        <form id="userEditForm" class="stack">
+            <input type="hidden" id="editUserId">
+            <div class="input-group">
+                <label for="editUserEmail">Email</label>
+                <input id="editUserEmail" readonly>
+            </div>
+            <div class="input-group">
+                <label for="editUserRole">Role</label>
+                <select id="editUserRole" required>
+                    <option value="USER">Customer</option>
+                    <option value="ADMIN">Shop Admin</option>
+                    <option value="DEVELOPER">Developer</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="editUserStatus">Status</label>
+                <select id="editUserStatus" required>
+                    <option value="ACTIVE">Active</option>
+                    <option value="INACTIVE">Inactive</option>
+                    <option value="SUSPENDED">Suspended</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="editUserFirstName">First Name</label>
+                <input id="editUserFirstName">
+            </div>
+            <div class="input-group">
+                <label for="editUserLastName">Last Name</label>
+                <input id="editUserLastName">
+            </div>
+            <div class="input-group">
+                <label for="editUserPhone">Phone</label>
+                <input id="editUserPhone" type="tel">
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <button type="button" class="btn btn-secondary" onclick="document.getElementById('userEditModal').classList.add('hidden')">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Shop Edit Modal -->
+<div id="shopEditModal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Edit Shop</h3>
+            <button class="close-btn" type="button" onclick="document.getElementById('shopEditModal').classList.add('hidden')">&times;</button>
+        </div>
+        <form id="shopEditForm" class="stack">
+            <input type="hidden" id="editShopId">
+            <div class="input-group">
+                <label for="editShopName">Shop Name</label>
+                <input id="editShopName" required>
+            </div>
+            <div class="input-group">
+                <label for="editShopCategory">Category</label>
+                <input id="editShopCategory" required>
+            </div>
+            <div class="input-group">
+                <label for="editShopDescription">Description</label>
+                <textarea id="editShopDescription" rows="3"></textarea>
+            </div>
+            <div class="input-group">
+                <label for="editShopOwnerEmail">Owner Email</label>
+                <input id="editShopOwnerEmail" type="email" required placeholder="e.g., owner@store.com">
+            </div>
+            <div class="input-group">
+                <label for="editShopStatus">Status</label>
+                <select id="editShopStatus" required>
+                    <option value="ACTIVE">Active</option>
+                    <option value="INACTIVE">Inactive</option>
+                    <option value="SUSPENDED">Suspended</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <button type="button" class="btn btn-danger" id="deleteShopBtn">Delete Shop</button>
+                <button type="button" class="btn btn-secondary" onclick="document.getElementById('shopEditModal').classList.add('hidden')">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <p>&copy; 2026 LuxeMart - Master Admin Panel</p>
+</footer>
+
+<script src="/common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    await Luxmart.requireRole("MASTER", "/index.html");
+    Luxmart.initMasterAdmin();
+});
+</script>
+</body>
+</html>

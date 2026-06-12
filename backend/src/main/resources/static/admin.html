@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin | LuxeMart</title>
+    <meta name="description" content="Store administration dashboard to add, upload, edit, and delete products on LuxeMart.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="admin">
+<header class="site-header" id="siteHeader"></header>
+
+<main class="page-main">
+    <section id="message" class="message hidden"></section>
+    
+    <div class="page-title">
+        <h1><i class="fas fa-cogs"></i> Store Admin</h1>
+        <p class="muted">Manage products and inventory</p>
+    </div>
+    
+    <div class="admin-layout">
+        <!-- Add/Edit Product Form -->
+        <form id="productForm" class="editor-panel">
+            <h3 id="productFormTitle"><i class="fas fa-plus-circle"></i> Add Product</h3>
+            <input id="productId" type="hidden">
+            
+            <div class="input-group">
+                <label for="productName">Product Name</label>
+                <input id="productName" required placeholder="Enter product name">
+            </div>
+            
+            <div class="input-group">
+                <label for="productCategory">Category</label>
+                <input id="productCategory" required placeholder="e.g., Electronics, Fashion">
+            </div>
+            
+            <div class="input-group">
+                <label for="productDescription">Description</label>
+                <textarea id="productDescription" rows="4" required placeholder="Describe your product"></textarea>
+            </div>
+            
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="productPrice">Price</label>
+                    <input id="productPrice" type="number" min="0.01" step="0.01" required placeholder="0.00">
+                </div>
+                <div class="input-group">
+                    <label for="productStock">Stock</label>
+                    <input id="productStock" type="number" min="0" step="1" required placeholder="0">
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label for="productImageUrl">Image URL</label>
+                <input id="productImageUrl" placeholder="https://example.com/image.jpg">
+            </div>
+            
+            <div class="button-row">
+                <button class="btn btn-primary" type="submit"><i class="fas fa-save"></i> Save</button>
+                <button id="clearProductFormBtn" class="btn btn-secondary" type="button"><i class="fas fa-times"></i> Clear</button>
+            </div>
+        </form>
+        
+        <!-- Upload Product Form -->
+        <form id="uploadForm" class="editor-panel">
+            <h3><i class="fas fa-cloud-upload-alt"></i> Upload Product</h3>
+            
+            <div class="input-group">
+                <label for="uploadName">Product Name</label>
+                <input id="uploadName" required placeholder="Enter product name">
+            </div>
+            
+            <div class="input-group">
+                <label for="uploadCategory">Category</label>
+                <input id="uploadCategory" required placeholder="e.g., Electronics, Fashion">
+            </div>
+            
+            <div class="input-group">
+                <label for="uploadDescription">Description</label>
+                <textarea id="uploadDescription" rows="3" required placeholder="Describe your product"></textarea>
+            </div>
+            
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="uploadPrice">Price</label>
+                    <input id="uploadPrice" type="number" min="0.01" step="0.01" required placeholder="0.00">
+                </div>
+                <div class="input-group">
+                    <label for="uploadStock">Stock</label>
+                    <input id="uploadStock" type="number" min="0" step="1" required placeholder="0">
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label for="uploadImage">Product Image</label>
+                <input id="uploadImage" type="file" accept="image/*" required>
+                <small>Max 10MB</small>
+            </div>
+            
+            <button class="btn btn-primary" type="submit"><i class="fas fa-upload"></i> Upload</button>
+        </form>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <p>&copy; 2026 LuxeMart. All rights reserved.</p>
+</footer>
+
+<script src="/common.js"></script>
+</body>
+</html>
